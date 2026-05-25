@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>love message</title>
+    <style> 
+       body { 
+           background: linear-gradient(to right, #ff9a9e, #fed0c4);
+           display: flex;
+           flex-direction: column;
+           justify-content: center;
+           align-items: center;
+           min-height: 100vh;
+           font-family: "Tahoma", sans-serif;
+           margin: 0;
+           position: relative;
+           padding: 40px 0;
+       }
+       .card {
+           background: white;
+           padding: 40px;
+           border-radius: 20px;
+           text-align: center;
+           box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+           transition: transform 0.3s ease;
+           z-Index: 10;
+           position: relative;
+           margin-bottom: 50px;
+       }
+       
+       .card:hover { transform: scale(1.05);
+       }
+       
+       button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: #ff6b81;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+            transition: all 0.2s ease;
+       }
+       button:hover {
+           background: #ff4757;
+           transform: translateY(-3px);
+           box-shadow: 0 8px 20px rgba(255, 71, 87, 0.6);
+       }
+       
+        button:active {
+          transform: translateY(1px);
+        }
+        
+       h1 {
+           color: #ff4757;
+           transition: all 0.3s ease;
+           display: inline-block;
+        }
+        
+        .heart-fall {
+          position: absolute;
+          top: -100px;
+          font-size: 24px;
+          animation: fall linear forwards;
+          pointer-events: none;
+        }
+        
+        @keyframes fall {
+          to {
+            transform: translateY(205vh) rotate(460deg);
+          }
+        }  
+          .gallery {
+            display: none;
+            text-align: center;
+            z-Index: 10;
+            max-width: 90%;
+            animation: fadeIn 1s ease forwards;
+          }
+          
+          .photo-frame {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 15px 20px rgba(0,0,0,0.15);
+            display: inline-block;
+            margin: 15px;
+            transition: transform 0.3s ease;
+          }
+          
+          .photo-frame:hover {
+            transform: rotate(3deg) scale(1.03);
+          }
+          
+          .photo-frame img {
+            max-width: 300px;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+          }
+          
+          .gallery h2 {
+            color: #ffffff;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+            font-size: 24px;
+          }
+        }
+          
+          @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity:1; transform: translateY(0);}
+          }
+        
+    </style>
+  </head>
+<body>
+  
+  <div class="card">
+    <h1 id="message">try click👀</h1>
+   <button onclick="showlove()"> click hear
+     </button>
+  </div>
+  
+  <div id="searchGallery" class="gallery">
+    <h2> our memorise ✨️</h2>
+    
+    <div class="photo-frame">
+      <img src="IMG_20260520_142126.jpg" alt="love photo 1">
+    </div>
+    
+    <div class="photo-frame">
+      <img src="IMG_20260522_094850_1.jpg" alt="love photo 2">
+    </div>
+    
+    <div class="photo-frame">
+      <img src="IMG_20260320_184239.jpg" alt="love photo 3">
+    </div>
+    
+    <div class="photo-frame">
+      <img src="IMG_20260320_184245.jpg" alt="love photo 4">
+    </div>
+    
+    
+  </div>
+  
+  <script>
+  let heartInterval;
+    function showlove() {
+      const message = document.getElementById("message");
+      message.innerText ="happy anniversary💐✨️"
+      message.style.transform = "scale(1.2)"
+      setTimeout(() => {
+        message.style.transform = "scale(1)";
+      }, 300);
+      
+      const gallery = document.getElementById("searchGallery"); 
+      gallery.style.display = "block";
+      
+      if (!heartInterval) {
+      createHearts();
+      }
+    }
+    
+    function createHearts() { 
+      heartInterval = setInterval(() => {
+          const heart = document.createElement('div');
+          heart.classList.add('heart-fall');
+          heart.innerText = '❤️';
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.animationDuration = Math.random() * 2 + 2 + 's';
+          heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+          heart.style.opacity = Math.random() * 0.5 + 0.5;
+          
+          document.body.appendChild(heart);
+          
+          setTimeout(() => {
+            heart.remove();
+          }, 4000);
+          
+        }, 150);
+      }
+  </script>
+</body>
+
+</html>
